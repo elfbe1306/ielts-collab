@@ -32,7 +32,7 @@ async function callSpring(path, options = {}) {
 
 const server = new Server({
     port: 1234,
-    debounce: 3000,
+    debounce: 1000,
     maxDebounce: 15000,
     extensions: [
         new Database({
