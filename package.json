@@ -16,6 +16,8 @@
   "license": "ISC",
   "dependencies": {
     "@hocuspocus/extension-database": "^4.7.1",
-    "@hocuspocus/server": "^4.7.1"
+    "@hocuspocus/server": "^4.7.1",
+    "@hocuspocus/transformer": "^4.11.0",
+    "yjs": "^13.6.33"
   }
 }
