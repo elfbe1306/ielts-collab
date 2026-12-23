@@ -5,6 +5,9 @@ import * as Y from "yjs";
 const SPRING_API_URL = process.env.SPRING_API_URL;
 if (!SPRING_API_URL) throw new Error("Thiếu SPRING_API_URL trong .env");
 
+const INTERNAL_SECRET = process.env.INTERNAL_SECRET;
+if (!INTERNAL_SECRET) throw new Error("Thiếu INTERNAL_SECRET trong .env");
+
 const PRESENCE_PREFIX = "assignment-presence:";
 const WRITING_ATTEMPT_PREFIX = "writing-attempt:";
 
@@ -40,7 +43,9 @@ const server = new Server({
             return document;
         }
 
-        const response = await fetch(writingAttemptDocumentUrl(documentName));
+        const response = await fetch(writingAttemptDocumentUrl(documentName), {
+            headers: { "X-Internal-Token": INTERNAL_SECRET },
+        });
         if (!response.ok) {
             throw new Error(`Load failed for ${documentName}: ${response.status}`);
         }
@@ -63,7 +68,10 @@ const server = new Server({
 
         const response = await fetch(writingAttemptDocumentUrl(documentName), {
             method: "PUT",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "X-Internal-Token": INTERNAL_SECRET,
+            },
             body: JSON.stringify({ ydocState, content }),
         });
 
